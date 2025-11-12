@@ -9,7 +9,10 @@ A concise Marp presentation explaining the evolution of the Plexus processing sy
 python generate_images.py
 
 # Generate HTML presentation
-marp slides.md -o presentation.html
+marp slides.md -o presentation.html --allow-local-files
+
+# Generate PDF presentation
+marp slides.md -o presentation.pdf --allow-local-files
 
 # Open in browser
 open presentation.html
@@ -27,6 +30,7 @@ open presentation.html
 ├── diagrams/                  # Your Excalidraw diagrams go here
 │   └── README.md
 ├── presentation.html          # Generated HTML presentation
+├── presentation.pdf           # Generated PDF presentation
 └── README.md                  # This file
 ```
 
@@ -59,7 +63,15 @@ Edit `slides.md` - it's just markdown!
 After editing, regenerate:
 
 ```bash
-marp slides.md -o presentation.html
+# HTML version
+marp slides.md -o presentation.html --allow-local-files
+
+# PDF version
+marp slides.md -o presentation.pdf --allow-local-files
+
+# Both at once
+marp slides.md -o presentation.html --allow-local-files && \
+marp slides.md -o presentation.pdf --allow-local-files
 ```
 
 ## VS Code Extension (Optional)
